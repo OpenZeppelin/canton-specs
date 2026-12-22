@@ -10,8 +10,16 @@ Links are pinned:
 - `canton-contracts` at [`3943aa4`](https://github.com/OpenZeppelin/canton-contracts/tree/3943aa42cc3ec97bc8dc711710b38f70bea35354).
 - `canton-specs` at [`6de91d4`](https://github.com/OpenZeppelin/canton-specs/tree/6de91d4b75ed7d04cc5d342d7dc0cadd1348d04f).
 
-> [!NOTE]
-> Draft. Items marked ⏳ need the evidence that their `TODO` names before submission.
+## Demo videos
+
+Four short videos show the DEX on LocalNet. Each video shows one flow in the front-end, next to the contracts and the transactions that it creates on the ledger. The videos have captions and no sound.
+
+| Video | Length | What it shows |
+| --- | --- | --- |
+| ▶️ **[Create a pool](https://github.com/OpenZeppelin/canton-dex/blob/cd21414a440d27105ab31db0242599659026c93b/docs/videos/create-a-pool.mp4)** | 31 s | The operator proposes and funds a pool. `dvv` accepts the proposal, which creates the pool |
+| ▶️ **[Provide liquidity](https://github.com/OpenZeppelin/canton-dex/blob/cd21414a440d27105ab31db0242599659026c93b/docs/videos/provide-liquidity.mp4)** | 28 s | A trader deposits both tokens and receives LP tokens in one transaction |
+| ▶️ **[Swap](https://github.com/OpenZeppelin/canton-dex/blob/cd21414a440d27105ab31db0242599659026c93b/docs/videos/swap.mp4)** | 28 s | A trader swaps at the pool price. Another trader cannot see the transaction |
+| ▶️ **[Fee collection](https://github.com/OpenZeppelin/canton-dex/blob/cd21414a440d27105ab31db0242599659026c93b/docs/videos/collect-fees.mp4)** | 23 s | The swap fees stay in the pool and raise the value of each LP token |
 
 ## Delivery elements
 
@@ -52,16 +60,13 @@ Links are pinned:
 | Proposal item | Delivered as | Location |
 | --- | --- | --- |
 | Marketing and community activations | The Build section of Canton News, a hub with guides and security practices for Canton builders, made with OpenZeppelin | [cantonnews.org/build](https://cantonnews.org/build), [announcement](https://x.com/OpenZeppelin/status/2128898110231638248) |
-| | ⏳ TODO: recording of the co-branded builder session with the Canton Foundation, and the release activations | [canton-specs#232](https://github.com/OpenZeppelin/canton-specs/issues/232), [canton-specs#231](https://github.com/OpenZeppelin/canton-specs/issues/231) |
-| Dedicated Technical Account Manager | ⏳ TODO: name the contact | |
-| Leadership meeting | ⏳ TODO: date and attendees | |
 
 ## Acceptance criteria
 
 | Criterion | Status | Evidence |
 | --- | --- | --- |
 | DEX Reference Implementation demonstrable on LocalNet/DevNet: pool creation, liquidity provision, swap execution, and fee collection | ✅ | `make docker-run` starts the stack on LocalNet. A video shows each flow next to the contracts and transactions that it creates: [pool creation](https://github.com/OpenZeppelin/canton-dex/blob/cd21414a440d27105ab31db0242599659026c93b/docs/videos/create-a-pool.mp4), [liquidity provision](https://github.com/OpenZeppelin/canton-dex/blob/cd21414a440d27105ab31db0242599659026c93b/docs/videos/provide-liquidity.mp4), [swap](https://github.com/OpenZeppelin/canton-dex/blob/cd21414a440d27105ab31db0242599659026c93b/docs/videos/swap.mp4) and [fee collection](https://github.com/OpenZeppelin/canton-dex/blob/cd21414a440d27105ab31db0242599659026c93b/docs/videos/collect-fees.mp4). Swap fees stay in the pool and raise the value of each LP token ([AMM math](https://github.com/OpenZeppelin/canton-dex/blob/cd21414a440d27105ab31db0242599659026c93b/docs/dex.md#the-amm-math)). All 38 end-to-end scenarios pass on LocalNet at `cd21414` ([scenarios](https://github.com/OpenZeppelin/canton-dex/blob/cd21414a440d27105ab31db0242599659026c93b/app/e2e/README.md)), and CI deploys the contracts to LocalNet on every push ([run](https://github.com/OpenZeppelin/canton-dex/actions/runs/51036514867)) |
-| Demo front-end functional for core DEX flows | ✅ | The front-end covers onboarding, wallet connection, faucet, pool creation, deposit, withdrawal, swap, and pool pause and resume ([features](https://github.com/OpenZeppelin/canton-dex/tree/cd21414a440d27105ab31db0242599659026c93b/app/frontend/src/features)). The videos above show the core flows in the browser |
+| Demo front-end functional for core DEX flows | ✅ | The front-end covers onboarding, wallet connection, faucet, pool creation, deposit, withdrawal, swap, and pool pause and resume ([features](https://github.com/OpenZeppelin/canton-dex/tree/cd21414a440d27105ab31db0242599659026c93b/app/frontend/src/features)). The demo videos at the top show the core flows in the browser |
 | Architecture documentation includes integration patterns for custody, compliance, and risk management systems | ✅ | [Custody](https://github.com/OpenZeppelin/canton-dex/blob/cd21414a440d27105ab31db0242599659026c93b/docs/architecture.md#5-custody): self-custody, wallet provider, institutional custodian and policy-based approval. [Compliance](https://github.com/OpenZeppelin/canton-dex/blob/cd21414a440d27105ab31db0242599659026c93b/docs/architecture.md#6-compliance): KYC/KYB, eligibility over time, screening before settlement and record keeping. [Risk management](https://github.com/OpenZeppelin/canton-dex/blob/cd21414a440d27105ab31db0242599659026c93b/docs/architecture.md#7-risk-management): controls, pre-trade limits, monitoring and incident response. Each pattern names where the external system connects |
 | Threat model identifies and documents attack vectors specific to DEX on Canton | ✅ | [Attack vectors](https://github.com/OpenZeppelin/canton-dex/blob/cd21414a440d27105ab31db0242599659026c93b/docs/threat-model.md#attack-vectors) for the operator and backend, `dvv` authority and governance, registries and listing, client and wallet, privacy, availability and exit, and the supply chain. Each vector names what limits it and the layer it relies on |
 | Vault, Hooks, RBAC, and Timelock/Pause library components pass >90% code coverage with full CI integration | ✅ 100% | The coverage gate passes for all 13 production packages of canton-contracts, including the vault, access, timelock and pause packages: tests reach every template and choice. The `ci` and `test coverage` workflows pass at `3943aa4` ([ci](https://github.com/OpenZeppelin/canton-contracts/actions/runs/49819866239), [test coverage](https://github.com/OpenZeppelin/canton-contracts/actions/runs/49819866331)) |
